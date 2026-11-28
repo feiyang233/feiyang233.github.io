@@ -28,7 +28,7 @@
 <meta property="og:description" content="本文记录了 vault 与 kubernetes 集成实验">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2021-12-14T07:17:23.000Z">
-<meta property="article:modified_time" content="2021-12-15T01:45:57.000Z">
+<meta property="article:modified_time" content="2026-11-28T13:26:36.531Z">
 <meta property="article:author" content="feiyang">
 <meta property="article:tag" content="hashicorp">
 <meta name="twitter:card" content="summary">
@@ -225,7 +225,7 @@
                   <i class="far fa-calendar-check"></i>
                 </span>
                 <span class="post-meta-item-text">Edited on</span>
-                <time title="Modified: 2021-12-15 09:45:57" itemprop="dateModified" datetime="2021-12-15T09:45:57+08:00">2021-12-15</time>
+                <time title="Modified: 2026-11-28 21:26:36" itemprop="dateModified" datetime="2026-11-28T21:26:36+08:00">2026-11-28</time>
               </span>
             <span class="post-meta-item">
               <span class="post-meta-item-icon">
@@ -280,7 +280,7 @@
 <li>test is the namespace of the service account test-cloud</li>
 <li>role-tokenreview-binding is the name of the cluster role binding the service accounts (vault-auth and test-cloud) need to be associated with</li>
 </ul>
-<p>这里是准备了 2 个 service account， 一个 vault-auth 是专门用来给 vault 回调 call k8s 验证来自 k8s 的request 的真实性。另外一个 test-cloud 是我们服务运行时， 用这个 test-cloud 的 secrets 向 vault 发起请求。 role-tokenreview-binding 是一个权限增加配置， 运行两个 service account 去 call rbac.authorization.k8s.io 验证身份。<br>这里我的理解是，有点像 AWS 的 role， 互相可以 assume ，验证 role 的身份。如果想更简单，就一个 service account 也是可以的。<br>这里让我联想到了 AWS STS, 每次当 AWS call vault ，vault 都需要验证来访的真实性。</p>
+<p>这里是准备了 2 个 service account， 一个 vault-auth 是专门用来给 vault 回调 call k8s 验证来自 k8s 的request 的真实性。另外一个 test-cloud 是我们服务运行时， 用这个 test-cloud 的 secrets 向 vault 发起请求。 role-tokenreview-binding 是一个权限增加配置， 允许两个 service account 去 call rbac.authorization.k8s.io 验证身份。<br>这里我的理解是，有点像 AWS 的 role， 互相可以 assume ，验证 role 的身份。如果想更简单，就一个 service account 也是可以的。<br>这里让我联想到了 AWS STS, 每次当 AWS call vault ，vault 都需要验证来访的真实性。</p>
 <figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;Version&quot;</span><span class="punctuation">:</span> <span class="string">&quot;2012-10-17&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;Statement&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;Sid&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Stmt1639532537842&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;Action&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">        <span class="string">&quot;sts:GetCallerIdentity&quot;</span></span><br><span class="line">      <span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;Effect&quot;</span><span class="punctuation">:</span> <span class="string">&quot;Allow&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;Resource&quot;</span><span class="punctuation">:</span> <span class="string">&quot;*&quot;</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
 
 <p>以下命令，都在 kubernetes 那台机器上执行。 我已经把返回值加#注释</p>
